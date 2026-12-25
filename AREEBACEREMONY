@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIP Invitation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #382044, #08060d);
+    color: #f5d98b;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 650px;
+    padding: 25px 10px;
+}
+
+.main-title {
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    text-shadow: 0 0 15px #d9a83f;
+}
+
+.subtitle {
+    color: white;
+    letter-spacing: 2px;
+}
+
+button {
+    padding: 14px 28px;
+    margin: 15px;
+    background: linear-gradient(135deg, #f5d98b, #b17b27);
+    color: #160e09;
+    border: 2px solid #fff0b5;
+    border-radius: 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #d6ad55;
+}
+
+.card {
+    display: none;
+    margin-top: 25px;
+    padding: 35px 18px;
+    background: linear-gradient(145deg, #24152f, #09070d);
+    border: 3px solid #d6ad55;
+    border-radius: 22px;
+    box-shadow: 0 0 35px #d6ad5577;
+    animation: appear 1s ease;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #f5d98b;
+    letter-spacing: 3px;
+}
+
+.names {
+    color: white;
+    font-size: 27px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.date {
+    font-size: 25px;
+    color: #f5d98b;
+    line-height: 1.8;
+}
+
+.fixed {
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #d6ad55;
+}
+
+.message {
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.flower {
+    position: fixed;
+    top: -55px;
+    width: 35px;
+    height: 35px;
+    z-index: 20;
+    pointer-events: none;
+    animation: falling 5s linear forwards;
+}
+
+.flower svg, .heart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.heart {
+    position: fixed;
+    bottom: -55px;
+    width: 30px;
+    height: 30px;
+    z-index: 20;
+    pointer-events: none;
+    animation: rising 4s ease-out forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(115vh) rotate(360deg);
+    }
+}
+
+@keyframes rising {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="main-title">VIP INVITATION</h1>
+
+    <p class="subtitle">A SPECIAL INVITATION FOR YOU</p>
+
+    <button onclick="openCard()">OPEN INVITATION</button>
+
+    <div class="card" id="invitation">
+
+        <h2>YOU ARE INVITED</h2>
+
+        <div class="names">
+            AREEBA RASHID
+            <br>
+            &amp;
+            <br>
+            BILAL WAKEELUDDIN
+ (LATE)       </div>
+
+        <div class="date">
+            SUNDAY
+            <br>
+            10 JANUARY 2027
+        </div>
+
+        <div class="fixed">DATE FIXED</div>
+
+        <p class="message">
+            With great pleasure, you are invited.
+        </p>
+
+        <p class="message">
+            VIP Invitation - For 2 Persons
+        </p>
+
+        <button onclick="closeCard()">CLOSE INVITATION</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function makeFlower() {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<g fill="#ed9bc5" stroke="#fff0f5" stroke-width="2">' +
+    '<ellipse cx="50" cy="25" rx="14" ry="25"/>' +
+    '<ellipse cx="50" cy="75" rx="14" ry="25"/>' +
+    '<ellipse cx="25" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="75" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="32" cy="32" rx="14" ry="25" transform="rotate(-45 32 32)"/>' +
+    '<ellipse cx="68" cy="68" rx="14" ry="25" transform="rotate(-45 68 68)"/>' +
+    '</g>' +
+    '<circle cx="50" cy="50" r="12" fill="#ffdc55"/>' +
+    '</svg>';
+
+    flower.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(flower);
+
+    setTimeout(function() {
+        flower.remove();
+    }, 6000);
+}
+
+function makeHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M50 88 C40 75 5 52 10 28 C15 3 42 5 50 28 C58 5 85 3 90 28 C95 52 60 75 50 88Z" fill="#ed4776"/>' +
+    '</svg>';
+
+    heart.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 4500);
+}
+
+let flowerTimer = null;
+let heartTimer = null;
+
+function openCard() {
+
+    document.getElementById("invitation").style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(makeFlower, i * 120);
+        setTimeout(makeHeart, i * 180);
+    }
+
+    flowerTimer = setInterval(makeFlower, 400);
+    heartTimer = setInterval(makeHeart, 650);
+}
+
+function closeCard() {
+
+    document.getElementById("invitation").style.display = "none";
+
+    clearInterval(flowerTimer);
+    clearInterval(heartTimer);
+
+    flowerTimer = null;
+    heartTimer = null;
+}
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIP Invitation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #382044, #08060d);
+    color: #f5d98b;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 650px;
+    padding: 25px 10px;
+}
+
+.main-title {
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    text-shadow: 0 0 15px #d9a83f;
+}
+
+.subtitle {
+    color: white;
+    letter-spacing: 2px;
+}
+
+button {
+    padding: 14px 28px;
+    margin: 15px;
+    background: linear-gradient(135deg, #f5d98b, #b17b27);
+    color: #160e09;
+    border: 2px solid #fff0b5;
+    border-radius: 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #d6ad55;
+}
+
+.card {
+    display: none;
+    margin-top: 25px;
+    padding: 35px 18px;
+    background: linear-gradient(145deg, #24152f, #09070d);
+    border: 3px solid #d6ad55;
+    border-radius: 22px;
+    box-shadow: 0 0 35px #d6ad5577;
+    animation: appear 1s ease;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #f5d98b;
+    letter-spacing: 3px;
+}
+
+.names {
+    color: white;
+    font-size: 27px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.date {
+    font-size: 25px;
+    color: #f5d98b;
+    line-height: 1.8;
+}
+
+.fixed {
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #d6ad55;
+}
+
+.message {
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.flower {
+    position: fixed;
+    top: -55px;
+    width: 35px;
+    height: 35px;
+    z-index: 20;
+    pointer-events: none;
+    animation: falling 5s linear forwards;
+}
+
+.flower svg, .heart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.heart {
+    position: fixed;
+    bottom: -55px;
+    width: 30px;
+    height: 30px;
+    z-index: 20;
+    pointer-events: none;
+    animation: rising 4s ease-out forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(115vh) rotate(360deg);
+    }
+}
+
+@keyframes rising {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="main-title">VIP INVITATION</h1>
+
+    <p class="subtitle">A SPECIAL INVITATION FOR YOU</p>
+
+    <button onclick="openCard()">OPEN INVITATION</button>
+
+    <div class="card" id="invitation">
+
+        <h2>YOU ARE INVITED</h2>
+
+        <div class="names">
+            AREEBA RASHID
+            <br>
+            &amp;
+            <br>
+            BILAL WAKEELUDDIN
+ (LATE)       </div>
+
+        <div class="date">
+            SUNDAY
+            <br>
+            10 JANUARY 2027
+        </div>
+
+        <div class="fixed">DATE FIXED</div>
+
+        <p class="message">
+            With great pleasure, you are invited.
+        </p>
+
+        <p class="message">
+            VIP Invitation - For 2 Persons
+        </p>
+
+        <button onclick="closeCard()">CLOSE INVITATION</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function makeFlower() {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<g fill="#ed9bc5" stroke="#fff0f5" stroke-width="2">' +
+    '<ellipse cx="50" cy="25" rx="14" ry="25"/>' +
+    '<ellipse cx="50" cy="75" rx="14" ry="25"/>' +
+    '<ellipse cx="25" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="75" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="32" cy="32" rx="14" ry="25" transform="rotate(-45 32 32)"/>' +
+    '<ellipse cx="68" cy="68" rx="14" ry="25" transform="rotate(-45 68 68)"/>' +
+    '</g>' +
+    '<circle cx="50" cy="50" r="12" fill="#ffdc55"/>' +
+    '</svg>';
+
+    flower.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(flower);
+
+    setTimeout(function() {
+        flower.remove();
+    }, 6000);
+}
+
+function makeHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M50 88 C40 75 5 52 10 28 C15 3 42 5 50 28 C58 5 85 3 90 28 C95 52 60 75 50 88Z" fill="#ed4776"/>' +
+    '</svg>';
+
+    heart.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 4500);
+}
+
+let flowerTimer = null;
+let heartTimer = null;
+
+function openCard() {
+
+    document.getElementById("invitation").style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(makeFlower, i * 120);
+        setTimeout(makeHeart, i * 180);
+    }
+
+    flowerTimer = setInterval(makeFlower, 400);
+    heartTimer = setInterval(makeHeart, 650);
+}
+
+function closeCard() {
+
+    document.getElementById("invitation").style.display = "none";
+
+    clearInterval(flowerTimer);
+    clearInterval(heartTimer);
+
+    flowerTimer = null;
+    heartTimer = null;
+}
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIP Invitation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #382044, #08060d);
+    color: #f5d98b;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 650px;
+    padding: 25px 10px;
+}
+
+.main-title {
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    text-shadow: 0 0 15px #d9a83f;
+}
+
+.subtitle {
+    color: white;
+    letter-spacing: 2px;
+}
+
+button {
+    padding: 14px 28px;
+    margin: 15px;
+    background: linear-gradient(135deg, #f5d98b, #b17b27);
+    color: #160e09;
+    border: 2px solid #fff0b5;
+    border-radius: 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #d6ad55;
+}
+
+.card {
+    display: none;
+    margin-top: 25px;
+    padding: 35px 18px;
+    background: linear-gradient(145deg, #24152f, #09070d);
+    border: 3px solid #d6ad55;
+    border-radius: 22px;
+    box-shadow: 0 0 35px #d6ad5577;
+    animation: appear 1s ease;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #f5d98b;
+    letter-spacing: 3px;
+}
+
+.names {
+    color: white;
+    font-size: 27px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.date {
+    font-size: 25px;
+    color: #f5d98b;
+    line-height: 1.8;
+}
+
+.fixed {
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #f5d98b;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #d6ad55;
+}
+
+.message {
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.flower {
+    position: fixed;
+    top: -55px;
+    width: 35px;
+    height: 35px;
+    z-index: 20;
+    pointer-events: none;
+    animation: falling 5s linear forwards;
+}
+
+.flower svg, .heart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.heart {
+    position: fixed;
+    bottom: -55px;
+    width: 30px;
+    height: 30px;
+    z-index: 20;
+    pointer-events: none;
+    animation: rising 4s ease-out forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(115vh) rotate(360deg);
+    }
+}
+
+@keyframes rising {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="main-title">VIP INVITATION</h1>
+
+    <p class="subtitle">A SPECIAL INVITATION FOR YOU</p>
+
+    <button onclick="openCard()">OPEN INVITATION</button>
+
+    <div class="card" id="invitation">
+
+        <h2>YOU ARE INVITED</h2>
+
+        <div class="names">
+            AREEBA RASHID
+            <br>
+            &amp;
+            <br>
+            BILAL WAKEELUDDIN
+ (LATE)       </div>
+
+        <div class="date">
+            SUNDAY
+            <br>
+            10 JANUARY 2027
+        </div>
+
+        <div class="fixed">DATE FIXED</div>
+
+        <p class="message">
+            With great pleasure, you are invited.
+        </p>
+
+        <p class="message">
+            VIP Invitation - For 2 Persons
+        </p>
+
+        <button onclick="closeCard()">CLOSE INVITATION</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function makeFlower() {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<g fill="#ed9bc5" stroke="#fff0f5" stroke-width="2">' +
+    '<ellipse cx="50" cy="25" rx="14" ry="25"/>' +
+    '<ellipse cx="50" cy="75" rx="14" ry="25"/>' +
+    '<ellipse cx="25" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="75" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="32" cy="32" rx="14" ry="25" transform="rotate(-45 32 32)"/>' +
+    '<ellipse cx="68" cy="68" rx="14" ry="25" transform="rotate(-45 68 68)"/>' +
+    '</g>' +
+    '<circle cx="50" cy="50" r="12" fill="#ffdc55"/>' +
+    '</svg>';
+
+    flower.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(flower);
+
+    setTimeout(function() {
+        flower.remove();
+    }, 6000);
+}
+
+function makeHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M50 88 C40 75 5 52 10 28 C15 3 42 5 50 28 C58 5 85 3 90 28 C95 52 60 75 50 88Z" fill="#ed4776"/>' +
+    '</svg>';
+
+    heart.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 4500);
+}
+
+let flowerTimer = null;
+let heartTimer = null;
+
+function openCard() {
+
+    document.getElementById("invitation").style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(makeFlower, i * 120);
+        setTimeout(makeHeart, i * 180);
+    }
+
+    flowerTimer = setInterval(makeFlower, 400);
+    heartTimer = setInterval(makeHeart, 650);
+}
+
+function closeCard() {
+
+    document.getElementById("invitation").style.display = "none";
+
+    clearInterval(flowerTimer);
+    clearInterval(heartTimer);
+
+    flowerTimer = null;
+    heartTimer = null;
+}
+
+</script>
+
+</body>
+</html>
