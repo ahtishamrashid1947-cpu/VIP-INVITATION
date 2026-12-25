@@ -1,24 +1,310 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- CSS styling -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AREEBA CEREMONY</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #48234f, #08060d);
+    color: #f5d98b;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 30px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.main-title {
+    font-size: clamp(27px, 7vw, 40px);
+    letter-spacing: 3px;
+    color: #f5d98b;
+    text-shadow: 0 0 15px #d9a83f;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #ffe9a3, #b17b27);
+    color: #160e09;
+    border: 2px solid #fff0b5;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d6ad55;
+    margin: 12px;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.card {
+    display: none;
+    margin-top: 25px;
+    padding: 30px 15px;
+    background: linear-gradient(145deg, #321b3e, #09070d);
+    border: 3px solid #d6ad55;
+    border-radius: 22px;
+    box-shadow: 0 0 35px #d6ad5577;
+    animation: appear 1s ease;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #f5d98b;
+    letter-spacing: 2px;
+}
+
+.names {
+    color: white;
+    font-size: clamp(20px, 5vw, 26px);
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.date {
+    font-size: 22px;
+    color: #f5d98b;
+    line-height: 1.8;
+}
+
+.fixed {
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #f5d98b;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #d6ad55;
+}
+
+.message {
+    color: white;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.flower {
+    position: fixed;
+    top: -55px;
+    width: 32px;
+    height: 32px;
+    z-index: 20;
+    pointer-events: none;
+    animation: falling 5s linear forwards;
+}
+
+.heart {
+    position: fixed;
+    bottom: -55px;
+    width: 28px;
+    height: 28px;
+    z-index: 20;
+    pointer-events: none;
+    animation: rising 4s ease-out forwards;
+}
+
+.flower svg, .heart svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(115vh) rotate(360deg);
+    }
+}
+
+@keyframes rising {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 20px 5px;
+    }
+
+    .card {
+        padding: 25px 10px;
+    }
+
+    button {
+        padding: 12px 22px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Sirf ek invitation container -->
+<div class="container">
 
-    <div class="container">
+    <h1 class="main-title">AREEBA CEREMONY</h1>
 
-        <h1>VIP INVITATION</h1>
+    <p class="subtitle">
+        A SPECIAL INVITATION FOR YOU
+    </p>
 
-        <p>A SPECIAL INVITATION FOR YOU</p>
+    <button onclick="openCard()">
+        OPEN INVITATION
+    </button>
 
-        <button>OPEN INVITATION</button>
+    <div class="card" id="invitation">
+
+        <h2>YOU ARE INVITED</h2>
+
+        <div class="names">
+            AREEBA RASHID
+            <br>
+            &
+            <br>
+            BILAL WAKEELUDDIN
+            <br>
+            (LATE)
+        </div>
+
+        <div class="date">
+            SUNDAY
+            <br>
+            10 JANUARY 2027
+        </div>
+
+        <div class="fixed">
+            DATE FIXED
+        </div>
+
+        <p class="message">
+            With great pleasure, you are invited.
+        </p>
+
+        <p class="message">
+            VIP Invitation - For 2 Persons
+        </p>
+
+        <button onclick="closeCard()">
+            CLOSE INVITATION
+        </button>
 
     </div>
 
-    <!-- Sirf ek JavaScript section -->
+</div>
+
+<script>
+
+function makeFlower() {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<g fill="#ed9bc5" stroke="#fff0f5" stroke-width="2">' +
+    '<ellipse cx="50" cy="25" rx="14" ry="25"/>' +
+    '<ellipse cx="50" cy="75" rx="14" ry="25"/>' +
+    '<ellipse cx="25" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="75" cy="50" rx="25" ry="14"/>' +
+    '<ellipse cx="32" cy="32" rx="14" ry="25" transform="rotate(-45 32 32)"/>' +
+    '<ellipse cx="68" cy="68" rx="14" ry="25" transform="rotate(-45 68 68)"/>' +
+    '</g>' +
+    '<circle cx="50" cy="50" r="12" fill="#ffdc55"/>' +
+    '</svg>';
+
+    flower.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 6000);
+}
+
+function makeHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML =
+    '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M50 88 C40 75 5 52 10 28 C15 3 42 5 50 28 C58 5 85 3 90 28 C95 52 60 75 50 88Z" fill="#ed4776"/>' +
+    '</svg>';
+
+    heart.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4500);
+}
+
+let flowerTimer = null;
+let heartTimer = null;
+
+function openCard() {
+
+    document.getElementById("invitation").style.display = "block";
+
+    if (flowerTimer !== null) return;
+
+    for (let i = 0; i < 20; i++) {
+        setTimeout(makeFlower, i * 150);
+        setTimeout(makeHeart, i * 200);
+    }
+
+    flowerTimer = setInterval(makeFlower, 500);
+    heartTimer = setInterval(makeHeart, 750);
+}
+
+function closeCard() {
+
+    document.getElementById("invitation").style.display = "none";
+
+    clearInterval(flowerTimer);
+    clearInterval(heartTimer);
+
+    flowerTimer = null;
+    heartTimer = null;
+}
+
+</script>
 
 </body>
 </html>
